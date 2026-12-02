@@ -1,0 +1,11 @@
+# Decision-Support Requirements — English Summary
+
+**Intended decision-maker:** Revenue manager at a small or medium-sized hotel (approximately 100–300 rooms); a general manager approves material policy changes. Project-team assumptions unless specifically validated with a hotel professional.
+
+| ID | Decision, frequency and constraints | Data and KPI(s) | Intended action support | Wrong-information consequence | Acceptance evidence |
+|---|---|---|---|---|---|
+| REQ-01 | Set each hotel's daily overbooking/authorized-room buffer; constrained by room capacity, uncertainty and walk-risk tolerance. | Actual/booked rooms, cancellation probability, projected arrivals, authorized inventory, walked room-nights, empty rooms, expected cost. | Compare no overbooking, fixed buffer, cancellation-rate buffer and risk-constrained DSS; choose or override buffer. | Unsold inventory, guest relocation expense, reputation damage, overconfidence in simulated risk. | Structural checks, cancellation model evidence, policy replay and walk-cost sensitivity; needs booking-level live integration and stakeholder acceptance. |
+| REQ-02 | Adjust rate/channel posture using expected occupancy, generally daily; constrained by lead time and incomplete competitor/elasticity evidence. | Forecast occupancy, MAE/RMSE/R², booking pace, ADR, capacity, uncertainty. | Interpret demand and flag when occupancy forecasts support pricing review; **do not imply optimized price uplift**. | Mispricing rooms, over/under-selling, mistaken reliance on weak forecasts. | Temporal holdout and baseline comparisons; original `REQ-02-T03` Fail retained. |
+| REQ-03 | Identify cancellation-risk reservations for follow-up before deadline; reviewed as bookings change. | Booking-level cancellation probability, calibration/Brier score, risk segments, lead time and deposit terms. | Prioritize outreach/deposit review while explaining uncertainty and noncausal model features. | Unnecessary guest friction or missed cancellations and empty rooms. | Calibration and subgroup/edge tests, explanation checks, external task-based usability test still required. |
+
+**REQ-04** is a supporting governance requirement for reproducibility, data lineage and model version traceability; it is not a fourth operational decision.

@@ -1,0 +1,7 @@
+Check,Violations,Status
+Invalid cancellation labels,0,PASS
+Negative lead times,0,PASS
+Duplicate booking IDs,0,PASS
+Missing booking IDs,0,PASS
+Missing cancellation labels,0,PASS
+Missing lead times,0,PASS

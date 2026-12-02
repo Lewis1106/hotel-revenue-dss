@@ -1,0 +1,6 @@
+Scenario,Count,Percentage,Covered
+Zero lead time,334,0.557,True
+Very long lead time (>=365 days),1314,2.19,True
+Group booking,8372,13.953,True
+High ADR (>=300),649,1.082,True
+Late cancellation (0-3 days before arrival),1644,2.74,True

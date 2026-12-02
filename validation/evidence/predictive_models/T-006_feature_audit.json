@@ -1,0 +1,20 @@
+{
+  "test_id": "T-006",
+  "model_features": [
+    "lead_time",
+    "adr",
+    "adults",
+    "children",
+    "previous_cancellations",
+    "is_repeated_guest",
+    "total_special_requests",
+    "total_nights",
+    "hotel_id",
+    "segment_code",
+    "channel_code",
+    "deposit_type_code"
+  ],
+  "forbidden_features_detected": [],
+  "static_feature_screen_pass": true,
+  "note": "Static screening does not prove temporal availability."
+}

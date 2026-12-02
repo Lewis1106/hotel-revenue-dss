@@ -1,0 +1,102 @@
+{
+  "purpose": "Formal chronological occupancy evaluation with pre-declared exclusion of incomplete post-Aug-2017 boundary, unique-date split, model selection on validation only, test once",
+  "data": {
+    "total_original_rows": 1603,
+    "excluded_post_20170831_rows": 17,
+    "retained_rows": 1586,
+    "unique_retained_dates": 793,
+    "removed_dates": [
+      "2017-09-01",
+      "2017-09-02",
+      "2017-09-03",
+      "2017-09-04",
+      "2017-09-05",
+      "2017-09-06",
+      "2017-09-07",
+      "2017-09-08",
+      "2017-09-09",
+      "2017-09-10"
+    ],
+    "target": "min(occupied_rooms,capacity_rooms)/capacity_rooms; unlike legacy evaluate_models.py, physical occupancy capped at 100%"
+  },
+  "split": {
+    "train": {
+      "rows": 950,
+      "unique_dates": 475,
+      "first_date": "2015-07-01",
+      "last_date": "2016-10-17"
+    },
+    "validation": {
+      "rows": 318,
+      "unique_dates": 159,
+      "first_date": "2016-10-18",
+      "last_date": "2017-03-25"
+    },
+    "test": {
+      "rows": 318,
+      "unique_dates": 159,
+      "first_date": "2017-03-26",
+      "last_date": "2017-08-31"
+    }
+  },
+  "validation_candidate_scores": {
+    "original_300": {
+      "n": 318,
+      "MAE_pp": 7.073148870265168,
+      "RMSE_pp": 8.727789945891276,
+      "R2": 0.6344120523775989
+    },
+    "cyclical_400": {
+      "n": 318,
+      "MAE_pp": 6.795307385495051,
+      "RMSE_pp": 8.337703147866925,
+      "R2": 0.6663615028579422
+    }
+  },
+  "selected_model": "cyclical_400",
+  "test_scores": {
+    "DSS_unclipped": {
+      "n": 318,
+      "MAE_pp": 7.4878926799525045,
+      "RMSE_pp": 9.276791266816609,
+      "R2": 0.4396648206589372
+    },
+    "DSS_clipped": {
+      "n": 318,
+      "MAE_pp": 7.4878926799525045,
+      "RMSE_pp": 9.276791266816609,
+      "R2": 0.4396648206589372
+    },
+    "constant": {
+      "n": 318,
+      "MAE_pp": 13.74847406375204,
+      "RMSE_pp": 16.95643179793808,
+      "R2": -0.8720664261086557
+    },
+    "monthly": {
+      "n": 318,
+      "MAE_pp": 9.85524030309618,
+      "RMSE_pp": 11.84029759987142,
+      "R2": 0.08719595399735192
+    },
+    "hotel_mean": {
+      "n": 318,
+      "MAE_pp": 13.186010910432952,
+      "RMSE_pp": 16.698850989463445,
+      "R2": -0.8156222594006706
+    }
+  },
+  "stability": {
+    "selected_validation_R2": 0.6663615028579422,
+    "test_R2": 0.4396648206589372,
+    "absolute_R2_gap": 0.22669668219900496,
+    "passes_prior_0_15_gap_threshold": false
+  },
+  "caveats": [
+    "Not directly comparable to legacy test: removes truncated tail before split, uses a unique-date split, caps occupied rooms at hotel capacity.",
+    "Boundary exclusion is motivated by source period; not a definitive proof that all September nights are incomplete.",
+    "Model selection performed on validation; one held-out test.",
+    "This model uses calendar predictors, not booking pace or live forecast inputs.",
+    "No official deployed model or database modified."
+  ]
+}

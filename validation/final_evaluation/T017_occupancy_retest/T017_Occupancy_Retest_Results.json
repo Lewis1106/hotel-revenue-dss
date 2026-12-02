@@ -1,0 +1,77 @@
+{
+  "source": "Hotel_DSS_Merged/evaluate_models.py; occupancy_model.pkl; hotel_dss.db",
+  "method": "Reproduction of evaluate_models.py original 60/20/20 row-wise chronological split; refit selected configuration once on original train+validation (needed due sklearn pickle incompatibility); subset test without Sep 2017; same predictions used for all comparisons",
+  "split": {
+    "train": 961,
+    "validation": 321,
+    "test": 321,
+    "first_test_date": "2017-04-02",
+    "last_test_date": "2017-09-10"
+  },
+  "original_test": {
+    "DSS": {
+      "n": 321,
+      "MAE_pp": 10.533373005485767,
+      "RMSE_pp": 17.274744052394794,
+      "R2": 0.1754555790016088
+    },
+    "Constant": {
+      "n": 321,
+      "MAE_pp": 16.11904864686433,
+      "RMSE_pp": 21.16299545658658,
+      "R2": -0.2374996706111121
+    },
+    "Monthly": {
+      "n": 321,
+      "MAE_pp": 12.87171680576201,
+      "RMSE_pp": 19.098702950494395,
+      "R2": -0.007856178788151702
+    }
+  },
+  "restricted_test": {
+    "DSS": {
+      "n": 304,
+      "MAE_pp": 7.860793062013164,
+      "RMSE_pp": 9.951802081373586,
+      "R2": 0.3926021519283337
+    },
+    "Constant": {
+      "n": 304,
+      "MAE_pp": 14.290542790442268,
+      "RMSE_pp": 17.853250572496588,
+      "R2": -0.9548092667502432
+    },
+    "Monthly": {
+      "n": 304,
+      "MAE_pp": 10.212941792123232,
+      "RMSE_pp": 12.491413747262627,
+      "R2": 0.043041784123024285
+    }
+  },
+  "model_selection_improved": true,
+  "excluded_rows": 17,
+  "excluded_dates": [
+    "2017-09-01",
+    "2017-09-02",
+    "2017-09-03",
+    "2017-09-04",
+    "2017-09-05",
+    "2017-09-06",
+    "2017-09-07",
+    "2017-09-08",
+    "2017-09-09",
+    "2017-09-10"
+  ],
+  "excluded_dss": {
+    "n": 17,
+    "MAE_pp": 58.32539081817235,
+    "RMSE_pp": 62.159247188453136,
+    "R2": -7.642682129594382
+  },
+  "notes": [
+    "Exclusion is post-hoc diagnostic; do not reclassify original failed stability criterion as Pass.",
+    "Original evaluation target is occupied_rooms/capacity_rooms (not capped at 1.0).",
+    "Recreated sklearn model from evaluate_models.py; saved model could not be reliably loaded under different sklearn version.",
+    "This is not a new independently held-out test."
+  ]
+}

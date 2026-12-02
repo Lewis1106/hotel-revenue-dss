@@ -1,0 +1,5 @@
+Scenario,ADR,Dashboard_Percent,Model_Percent_Full,Model_Percent_Rounded,Match,Change_From_Baseline_pp,Rounded_Change_pp
+Baseline,100.0,22.5,22.46845752884137,22.5,True,0.0,0.0
+Normal ADR,150.0,23.4,23.388392906260822,23.4,True,0.9199353774194527,0.9
+Minimum ADR,10.0,25.8,25.779576453821456,25.8,True,3.311118924980086,3.3
+Maximum ADR,600.0,67.6,67.64826776959694,67.6,True,45.17981024075557,45.2

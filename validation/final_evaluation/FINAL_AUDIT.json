@@ -1,0 +1,48 @@
+{
+  "earlier_matrix_rows": 38,
+  "new_test_ids": [
+    "REQ-02-T14",
+    "REQ-04-T05"
+  ],
+  "final_matrix_records": 40,
+  "previous_status_counts": {
+    "Pass": 18,
+    "Partial pass": 19,
+    "Fail": 1
+  },
+  "new_status_counts": {
+    "Pass": 18,
+    "Partial pass": 21,
+    "Fail": 1
+  },
+  "source_matrix": "Hotel_DSS_Validation_Matrix_Walk_Cost_Sensitivity.xlsx",
+  "source_primary_readme": "Hotel_DSS_Merged/INTEGRATION_REVIEW.md",
+  "important_warning": "These are source test records, not necessarily deduplicated tests. Main deployed app and model compatibility not independently verified.",
+  "evidence_files": [
+    {
+      "file": "T022_console.txt",
+      "size_bytes": 9990,
+      "sha256": "872143909dd3705ef6854729708e98498926161b7aa1ac1fadd4ee519756ce07"
+    },
+    {
+      "file": "T022_Extended_Walk_Cost_Summary.csv",
+      "size_bytes": 9650,
+      "sha256": "9179a436c00828c9677350d97a9baf755cdf655c19f5aae2de48fe72cdc38d5c"
+    },
+    {
+      "file": "T022_Extended_Walk_Cost.py",
+      "size_bytes": 8952,
+      "sha256": "0b9d3290eb4d0d2a97f322ce41a2399a2987fb33025143abf4f94d3e46b26bb9"
+    },
+    {
+      "file": "T022_Extended_Walk_Cost_Nightly_Replay.csv",
+      "size_bytes": 3711147,
+      "sha256": "cf2e681a3e270cddec11d82c248706c84fd911cd669876af6bfd4ca243a01c01"
+    },
+    {
+      "file": "T022_Extended_Walk_Cost_Results.json",
+      "size_bytes": 44313,
+      "sha256": "16997d28644163fcc0a409895819fe36388913891ccab9bec2481de59a1ce302"
+    }
+  ]
+}

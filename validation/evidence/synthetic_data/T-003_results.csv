@@ -1,0 +1,4 @@
+Hotel,Observed,Benchmark,Difference_pp,Pass
+Overall,0.3598166666666667,0.37,-1.018,True
+City,0.42108823529411765,0.417,0.409,True
+Resort,0.2796923076923077,0.278,0.169,True

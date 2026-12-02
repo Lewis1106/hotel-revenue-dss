@@ -1,0 +1,83 @@
+{
+  "test_type": "Reconstructed reservation history, point-in-time 30-day-before-stay; holdout chronological evaluation",
+  "data": {
+    "hotel_nights": 1586,
+    "expanded_booking_nights": 214825,
+    "bookings": 60000,
+    "first_date": "2015-07-01",
+    "last_date": "2017-08-31",
+    "reconstruction": "On-books on stay_date -30d = reservations booked by that date and not cancelled by that date, spread across each night of the stay. Terminal booking status is used only to infer cancellation cutoff."
+  },
+  "split": {
+    "train_full": {
+      "rows": 950,
+      "from": "2015-07-01",
+      "to": "2016-10-17"
+    },
+    "train_asof_eligible": {
+      "rows": 892,
+      "from": "2015-07-01",
+      "to": "2016-09-18"
+    },
+    "validation": {
+      "rows": 318,
+      "from": "2016-10-18",
+      "to": "2017-03-25"
+    },
+    "train_validation_asof_eligible": {
+      "rows": 1210,
+      "from": "2015-07-01",
+      "to": "2017-02-24"
+    },
+    "test": {
+      "rows": 318,
+      "from": "2017-03-26",
+      "to": "2017-08-31"
+    }
+  },
+  "validation": {
+    "calendar_only": {
+      "n": 318,
+      "MAE_pp": 6.880392002485035,
+      "RMSE_pp": 8.527917507349825,
+      "R2": 0.6509647575388224
+    },
+    "pace_30d": {
+      "n": 318,
+      "MAE_pp": 3.904905312033661,
+      "RMSE_pp": 4.897167015652013,
+      "R2": 0.8849005812665931
+    }
+  },
+  "test": {
+    "calendar_only": {
+      "n": 318,
+      "MAE_pp": 7.805695890961248,
+      "RMSE_pp": 9.566492689849348,
+      "R2": 0.4041213738471152
+    },
+    "pace_30d": {
+      "n": 318,
+      "MAE_pp": 4.574347219255995,
+      "RMSE_pp": 5.851645590172795,
+      "R2": 0.7770495519237225
+    },
+    "hotel_month_mean": {
+      "n": 318,
+      "MAE_pp": 6.347232511619751,
+      "RMSE_pp": 7.985082203831646,
+      "R2": 0.584844206702802
+    }
+  },
+  "validation_selected": "pace_30d",
+  "selected_val_test_R2_gap": 0.10785102934287061,
+  "passes_R2_gap_015": true,
+  "notes": [
+    "7d and 14d counts are diagnostic only and NOT used in 30-day-ahead prediction",
+    "Reconstructed as-of views are retrospective: exact change history and no-show events not independently timestamped",
+    "Full calendar-only model is retrained with 30-day label availability embargo; do not compare to earlier T018 as if identical training protocol",
+    "Single held-out Test after validation-based selection; evaluation of multiple model diagnostics on test does not authorize choosing winner by test",
+    "The original dataset and deployed models are not modified",
+    "Coverage limited to represented bookings; source data may not contain all modifications and no-shows"
+  ]
+}

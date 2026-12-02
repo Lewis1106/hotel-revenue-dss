@@ -1,0 +1,80 @@
+{
+  "data": {
+    "structural_violations": {
+      "booking_id unique": 0,
+      "booking_id null": 0,
+      "adr negative": 0,
+      "lead_time negative": 0,
+      "zero-guest bookings": 0,
+      "nights != week+weekend": 0,
+      "is_canceled not in {0,1}": 0,
+      "status_date before arrival (cancels)": 0,
+      "duplicate full rows": 0,
+      "missing cells (any col)": 0
+    },
+    "structural_total_violations": 0,
+    "plausibility": {
+      "cancel_resort": {
+        "synthetic": 0.28,
+        "real": 0.278
+      },
+      "cancel_city": {
+        "synthetic": 0.421,
+        "real": 0.417
+      },
+      "cancel_overall": {
+        "synthetic": 0.36,
+        "real": 0.37
+      },
+      "adr_overall": {
+        "synthetic": 107.2,
+        "real": 101.8
+      }
+    },
+    "coverage": {
+      "both_hotels": 2,
+      "months_covered": 12,
+      "seasons_covered": 4,
+      "lead_time_range": [
+        0,
+        729
+      ],
+      "deposit_types": [
+        "No Deposit",
+        "Non Refund",
+        "Refundable"
+      ],
+      "segments": 7,
+      "high_occupancy_nights_ge_90pct": 166,
+      "walk_event_nights (rare/consequential)": 28
+    }
+  },
+  "reports": {
+    "cancel_rate_reconcile_max_abs_diff": 0.0,
+    "occupancy_reconcile_abs_diff": 0.0,
+    "adr_mean_value": 107.21,
+    "boundary_zero_booking_date_handled": true,
+    "invalid_month_season_flagged": true,
+    "invalid_extreme_adr_flagged": true,
+    "summary_has_limitation_line": true,
+    "summary_no_guarantee_language": true
+  },
+  "models": {
+    "reference_eval": {
+      "cancel_test_AUC": 0.8774242576076932,
+      "cancel_baseline_rule_AUC": 0.685474911663402,
+      "occ_test_MAE": 0.10533373005485767,
+      "occ_baseline_month_MAE": 0.1287171680576201
+    },
+    "leakage_post_decision_features_present": [],
+    "cancel_AUC_bootstrap": {
+      "mean": 0.8773,
+      "ci95": [
+        0.8713,
+        0.8835
+      ]
+    },
+    "sensitivity_alt_seed_AUC": 0.8763,
+    "sensitivity_note": "Same trained model scored on a fresh dataset from a different generation seed."
+  }
+}

@@ -1,0 +1,12 @@
+Check,Violations,Status
+Negative or zero stay lengths,0,PASS
+Stay-night component mismatch,0,PASS
+Impossible booking/arrival dates,0,PASS
+Lead-time mismatch,0,PASS
+Invalid stay dates,0,PASS
+Invalid foreign keys,0,PASS
+Unknown daily-stay hotel IDs,0,PASS
+Unknown daily-stay date IDs,0,PASS
+Incorrect hotel-specific capacity,0,PASS
+Nonpositive nightly capacity,0,PASS
+Negative occupied rooms,0,PASS

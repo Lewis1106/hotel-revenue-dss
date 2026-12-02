@@ -1,0 +1,7 @@
+Check,Violations,Status
+Missing booking references,0,PASS
+Duplicate booking-date snapshots,0,PASS
+Invalid snapshot dates,0,PASS
+Lead-time/date mismatches,0,PASS
+Invalid on-books values,0,PASS
+On-books status mismatches,0,PASS

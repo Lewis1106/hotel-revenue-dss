@@ -1,0 +1,64 @@
+{
+  "test_id": "T-002",
+  "master_seed": 20260924,
+  "source_artifacts_present": true,
+  "table_hash_comparisons": {
+    "dim_cost_parameter.csv": {
+      "run1_sha256": "29f447da70f3cdb2f8ca2ec802d0c66a8068b4a6bcf82e35bea06fd2fc5acaa7",
+      "run2_sha256": "29f447da70f3cdb2f8ca2ec802d0c66a8068b4a6bcf82e35bea06fd2fc5acaa7",
+      "match": true
+    },
+    "dim_date.csv": {
+      "run1_sha256": "2ac668889e238ef8bb362ab7572c211d13211488dc0ba188db4a4d105cead7d4",
+      "run2_sha256": "2ac668889e238ef8bb362ab7572c211d13211488dc0ba188db4a4d105cead7d4",
+      "match": true
+    },
+    "dim_hotel.csv": {
+      "run1_sha256": "8aa07ee01605ce40b019f1caba66c2f8bd642532b31abcf82e3103232fbe94c2",
+      "run2_sha256": "8aa07ee01605ce40b019f1caba66c2f8bd642532b31abcf82e3103232fbe94c2",
+      "match": true
+    },
+    "fact_booking.csv": {
+      "run1_sha256": "9311095cd06765f4d2e759e61c122d64e6a9a120f3a6d5f80457b765ae970d87",
+      "run2_sha256": "9311095cd06765f4d2e759e61c122d64e6a9a120f3a6d5f80457b765ae970d87",
+      "match": true
+    },
+    "fact_daily_stay.csv": {
+      "run1_sha256": "2fee635fd5e26fbbe3b6b500913925f394cdde92d3a622d95f247923164fada0",
+      "run2_sha256": "2fee635fd5e26fbbe3b6b500913925f394cdde92d3a622d95f247923164fada0",
+      "match": true
+    },
+    "fact_overbooking_recommendation.csv": {
+      "run1_sha256": "d0660574bc2f5e5a9f767a1d433dbbfe7056a62c2275fb32c0eb3da41e96ff86",
+      "run2_sha256": "d0660574bc2f5e5a9f767a1d433dbbfe7056a62c2275fb32c0eb3da41e96ff86",
+      "match": true
+    },
+    "fact_reservation_snapshot.csv": {
+      "run1_sha256": "e8fb0526dbb260206f42c1b1832b9f0d55adcf31efaf75f48afe073bd50c288b",
+      "run2_sha256": "e8fb0526dbb260206f42c1b1832b9f0d55adcf31efaf75f48afe073bd50c288b",
+      "match": true
+    },
+    "fact_walk_event.csv": {
+      "run1_sha256": "5adeedb587b250ed7e124fbe4607bd1d8fc7cbd6930b177f46a5f1b961129a63",
+      "run2_sha256": "5adeedb587b250ed7e124fbe4607bd1d8fc7cbd6930b177f46a5f1b961129a63",
+      "match": true
+    },
+    "ref_deposit_type.csv": {
+      "run1_sha256": "a3f7d5427816b73c446f5752a1f51a5d0700c2edce9a95bea41e31005b9fc445",
+      "run2_sha256": "a3f7d5427816b73c446f5752a1f51a5d0700c2edce9a95bea41e31005b9fc445",
+      "match": true
+    },
+    "ref_distribution_channel.csv": {
+      "run1_sha256": "49101103d55c068ec2562ee50645f7480539e9a8d40dd1edc84c2f0dbf517f90",
+      "run2_sha256": "49101103d55c068ec2562ee50645f7480539e9a8d40dd1edc84c2f0dbf517f90",
+      "match": true
+    },
+    "ref_market_segment.csv": {
+      "run1_sha256": "9b3c8692b22b0284804adb4e9b505f3808451338f9fb85bfe189582397085b93",
+      "run2_sha256": "9b3c8692b22b0284804adb4e9b505f3808451338f9fb85bfe189582397085b93",
+      "match": true
+    }
+  },
+  "two_runs_identical": true,
+  "status": "PASS"
+}
