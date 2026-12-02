@@ -56,6 +56,8 @@ Revenue managers usually set overbooking levels with rules of thumb. This projec
 
 ## Run it
 
+Requires Python 3.13.
+
 ```bash
 pip install -r requirements.txt
 streamlit run app.py
