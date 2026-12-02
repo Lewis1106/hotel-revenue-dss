@@ -741,6 +741,37 @@ def show_overbooking_support(
 
 
 
+    # Run the original Monte Carlo optimization first so its
+    # recommended limit is available to the 30-day-ahead
+    # policy comparison below. Results are displayed later.
+    # --------------------------------------------------------
+    # 7.4 RUN MONTE CARLO COST OPTIMIZATION
+    # --------------------------------------------------------
+
+    # Extend the search range far enough to include scenarios
+    # in which simulated demand may exceed physical capacity.
+    max_additional_bookings = max(
+        100,
+        capacity - len(date_bookings) + 150
+    )
+
+    recommended, simulation_results = (
+        calculate_dynamic_buffer(
+            cancellation_probs=predicted_probs,
+            capacity=capacity,
+            max_walk_risk=max_walk_risk_pct / 100,
+            max_buffer=max_additional_bookings,
+            simulations=SIMULATIONS,
+            seed=RANDOM_SEED,
+            adr=simulation_adr,
+            contribution_margin=contribution_margin / 100,
+            walk_cost_multiplier=walk_multiplier
+        )
+    )
+
+    simulation_df = pd.DataFrame(simulation_results)
+
+
     st.subheader("30-Day Future Demand Forecast")
 
 
@@ -902,6 +933,32 @@ def show_overbooking_support(
                 "No evaluated policy satisfies the "
                 "selected walk-risk constraint."
             )
+
+        # Explain the common case where demand, not the booking
+        # limit, is the binding constraint: if every evaluated
+        # limit has zero simulated walk risk, the sliders cannot
+        # change the walk-risk result.
+        max_demand_walk_risk = max(
+            row["walk_probability"] for row in demand_results
+        )
+
+        if max_demand_walk_risk == 0:
+            st.info(
+                "**Why is walk risk 0%?** Even if the hotel "
+                "accepted every forecast new booking, simulated "
+                "arrivals stay below room capacity on this night. "
+                "Demand, not the booking limit, is the binding "
+                "constraint, so no booking limit leads to a walk "
+                "and changing the walk-risk or cost settings will "
+                "not change the walk risk. Peak-season nights "
+                "(for example, Resort Hotel in August 2016) show "
+                "non-zero walk risk."
+            )
+        else:
+            st.caption(
+                "Highest simulated walk risk across all evaluated "
+                f"booking limits: {max_demand_walk_risk:.2%}."
+            )
         
         # ============================================
         # FAIR POLICY COMPARISON
@@ -938,8 +995,7 @@ def show_overbooking_support(
 
         # The old model's selected limit is evaluated
         # as a transferred policy, not as a new optimum.
-        original_limit = int(recommended["buffer_k"]) \
-            if "recommended" in locals() else None
+        original_limit = int(recommended["buffer_k"])
 
         if original_limit is not None:
             policy_limits["Original Policy Limit"] = original_limit
@@ -1024,32 +1080,6 @@ def show_overbooking_support(
     )
 
 
-    # --------------------------------------------------------
-    # 7.4 RUN MONTE CARLO COST OPTIMIZATION
-    # --------------------------------------------------------
-
-    # Extend the search range far enough to include scenarios
-    # in which simulated demand may exceed physical capacity.
-    max_additional_bookings = max(
-        100,
-        capacity - len(date_bookings) + 150
-    )
-
-    recommended, simulation_results = (
-        calculate_dynamic_buffer(
-            cancellation_probs=predicted_probs,
-            capacity=capacity,
-            max_walk_risk=max_walk_risk_pct / 100,
-            max_buffer=max_additional_bookings,
-            simulations=SIMULATIONS,
-            seed=RANDOM_SEED,
-            adr=simulation_adr,
-            contribution_margin=contribution_margin / 100,
-            walk_cost_multiplier=walk_multiplier
-        )
-    )
-
-    simulation_df = pd.DataFrame(simulation_results)
     
     
     # ============================================
