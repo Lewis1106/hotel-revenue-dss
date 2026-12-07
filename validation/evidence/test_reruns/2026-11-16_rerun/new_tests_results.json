@@ -1,0 +1,76 @@
+{
+  "source": "Hotel_DSS_Organized(1).zip / primary Hotel_DSS_Merged",
+  "execution": "local Python on uploaded copy",
+  "tests": {
+    "TEST-19": {
+      "status": "Partial pass",
+      "observed": "1603 hotel-night rows; 2 hotels; duplicate keys=0; internal date gaps={1: 0, 2: 0}; this is historical stay-night data, not 30 consecutive future dates.",
+      "details": "Coverage of every intended future forecast date is not established; dataset is historical and selected dates are used for retrospective 30-day snapshots."
+    },
+    "TEST-20": {
+      "status": "Pass",
+      "observed": "Saved model test MAE=5.219 bookings vs training-hotel-mean baseline MAE=6.955; n=222; by hotel {'1': 5.331, '2': 5.107}",
+      "details": "Test dates 2017-05-13\u20132017-08-31; loaded saved model, no retraining. This is synthetic-data evaluation only."
+    },
+    "TEST-21": {
+      "status": "Fail",
+      "observed": "Joined 1586 rows; on-books mismatch=1584; future-bookings mismatch=1584; 17 demand rows unmatched.",
+      "details": "The two supplied Week 11 forecast CSVs disagree on most shared hotel-dates; they may encode different definitions or pipeline versions. Do not assert these are interchangeable without source-level reconciliation. UI output not independently observed."
+    },
+    "TEST-22": {
+      "status": "Partial pass",
+      "observed": "Source inspection: get_nightly_demand_inputs returns None for absent/ambiguous hotel-date; app.py displays warning for None; boundary UI interaction not executed.",
+      "details": "Unsupported-date guard is present; no observed Streamlit browser test."
+    },
+    "TEST-23": {
+      "status": "Pass",
+      "observed": "Normal recommendation k=15, feasible=True, walk risk=0.0000; impossible strict case feasible=False, k=0; negative demand rejected=True; fixed seed 42, 2000 simulations.",
+      "details": "This tests risk-cap selection and infeasibility flag under synthetic scenarios; simulation assumptions remain unvalidated."
+    },
+    "TEST-24": {
+      "status": "Partial pass",
+      "observed": "k=5 expected total cost=$1586.2350; independent empty*105+walked*300=$1586.2350; difference=$0.0000000000.",
+      "details": "Reconciles simulation engine arithmetic; does not verify Streamlit displayed table."
+    },
+    "TEST-25": {
+      "status": "Partial pass",
+      "observed": "Code inspection: financial inputs constrained (ADR \u2265$1; margin 40\u201390%; walk cost 1\u20135\u00d7 ADR; walk risk 0\u201320%); all limit definitions present=True.",
+      "details": "Actual UI interaction at min/max and unsupported inputs not observed."
+    },
+    "TEST-26": {
+      "status": "Not tested",
+      "observed": "No documented outside-group task specific to demand-aware policy comparison on verified final application version.",
+      "details": "Existing participant log must be checked for this precise task; screenshots cannot prove participant understanding."
+    },
+    "TEST-27": {
+      "status": "Partial pass",
+      "observed": "Programmatic trace: normal predicted demand=8, k=15, feasible=True; strict scenario k=0, feasible=False.",
+      "details": "Simulation component tested; full UI\u2192user interpretation\u2192proposed action walkthrough not observed."
+    },
+    "TEST-28": {
+      "status": "Partial pass",
+      "observed": "Independent SQLite booking KPIs: [{'hotel_id': 1, 'hotel': 'Resort Hotel', 'capacity': 156, 'bookings': 26000, 'cancel_rate': np.float64(27.969), 'mean_booking_adr': np.float64(102.207)}, {'hotel_id': 2, 'hotel': 'City Hotel', 'capacity': 102, 'bookings': 34000, 'cancel_rate': np.float64(42.109), 'mean_booking_adr': np.float64(111.0427)}].",
+      "details": "Matches previously transcribed dashboard figures to displayed rounding, but no pixel-level/UI run comparison in this execution."
+    },
+    "TEST-29": {
+      "status": "Partial pass",
+      "observed": "Independent monthly mean occupancy calculated: [{'hotel_id': 1, 'month': '2015-07', 'occupancy_rate': 72.767}, {'hotel_id': 1, 'month': '2015-08', 'occupancy_rate': 85.629}, {'hotel_id': 1, 'month': '2015-09', 'occupancy_rate': 69.124}, {'hotel_id': 1, 'month': '2015-10', 'occupancy_rate': 70.74}]; no-data month has zero matching rows.",
+      "details": "Chart code uses resample(MS).mean(); chart boundary/invalid UI display not executed."
+    },
+    "TEST-30": {
+      "status": "Not tested",
+      "observed": "Source inspection confirms sidebar hotel selector and hotel_id filtering; no independent participant completed two-hotel comparison during this rerun.",
+      "details": "Screenshots show both hotel views but not task completion."
+    },
+    "TEST-31": {
+      "status": "Partial pass",
+      "observed": "Generator code and config present; raw H1/H2 files present=True; config keys=['master_seed', 'date_start', 'date_end', 'capacity_percentile', 'snapshot_offsets_days', 'walk_cost_multiplier_low', 'walk_cost_multiplier_high', 'contribution_margin_pct', 'hotels']; source calibrated to H1/H2, so same-source benchmark is not independent.",
+      "details": "Full variable dictionary, license/privacy review and independent realism reference not verified."
+    },
+    "TEST-32": {
+      "status": "Partial pass",
+      "observed": "Primary model SHA256 prefixes: {'cancellation_model_wk11.pkl': 'f715ec7f66dbb496', 'occupancy_model_wk11.pkl': '8ac3814d705c7e23', 'nightly_demand_model_wk11.pkl': 'e18326151afebba0'}; saved demand model evaluated separately in TEST-20.",
+      "details": "No complete feature-timing/leakage, drift, uncertainty, and subgroup audit across every model in this rerun."
+    }
+  }
+}

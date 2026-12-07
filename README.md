@@ -1,30 +1,31 @@
 # Hotel Revenue Management & Overbooking Decision-Support System
 
-A decision-support prototype that helps a hotel revenue manager decide **how many rooms to overbook each night**, **which reservations are likely to cancel**, and **how full the hotel is likely to be**. It combines a validated synthetic booking database, machine-learning models, Monte Carlo simulation, and an interactive Streamlit dashboard.
+A Streamlit decision-support prototype that helps a hotel revenue manager decide **how many reservations to accept for a future night**, given that some guests will cancel. The manager sets the acceptable walk risk and the cost assumptions; the system scores every booking's cancellation risk, runs a Monte Carlo simulation, and recommends the lowest-cost booking limit that stays within that risk.
 
-*Master's Research Project (AA-5960), MS in Analytics, Saint Louis University, Fall 2026 (Group 11: Chao-Ting Chueh and Bilal Syed)*
+*Master's Research Project (AA 5960), MS in Analytics, Saint Louis University, Fall 2026. Group 11: Chao-Ting Chueh and Bilal Syed.*
 
-![Hotel overview dashboard](validation/screenshots/T-013/T-013_City_Hotel_Overview.png)
+📄 **Final report:** [`docs/final_report/Final_Report_Group11.pdf`](docs/final_report/Final_Report_Group11.pdf) (APA 7, with the editable [`.docx`](docs/final_report/Final_Report_Group11.docx))
+
+![Hotel overview dashboard](validation/screenshots/T-013/T-013_Resort_Hotel_Overview.png)
 
 ---
 
 ## The business problem
 
-Hotels lose money in two ways when guests cancel or don't show up:
+A confirmed reservation is not a guaranteed arrival. In the public hotel-demand data used for calibration, about 37% of bookings were cancelled. Hotels therefore overbook, which creates two costs:
 
-- **Empty rooms (spoilage):** a room that could have been sold goes unused.
-- **Walked guests:** if the hotel overbooks too much, a guest with a confirmed reservation has to be relocated, which costs money and goodwill.
+- **Empty rooms (spoilage):** overbook too little and rooms that could have been sold stay empty.
+- **Walked guests:** overbook too much and a guest with a confirmed reservation must be relocated to another hotel.
 
-Revenue managers usually set overbooking levels with rules of thumb. This project gives them a data-driven way to balance both risks and to see the reasoning behind each recommendation.
+Independent hotels often use a fixed rule of thumb. This prototype makes the trade-off visible night by night and lets the manager decide how much walk risk to accept.
 
-## What the system does
+## What the dashboard does
 
-| Decision | How the system supports it |
+| Screen | What the manager sees and controls |
 |---|---|
-| **Nightly overbooking level:** how many extra rooms to sell | Cost-and-risk optimization: chooses the buffer that minimizes the expected cost of empty rooms plus walked guests, with walk risk capped at 5%. Monte Carlo simulation shows the range of outcomes. |
-| **Cancellation follow-up:** which bookings need a confirmation call | Gradient Boosting classifier that scores each reservation's cancellation probability, with SHAP explanations of the main drivers. |
-| **Occupancy outlook:** how full will future nights be | Occupancy forecast that uses calendar features and 30-day booking pace (rooms already on the books). |
-| **What-if analysis** | Users change inputs such as lead time, deposit type, or price and compare the scenario against a fixed baseline. Inputs are marked as changeable or fixed. |
+| **Hotel Overview** | Room capacity, total bookings, cancellation rate, mean booking ADR, and the monthly occupancy trend. |
+| **Overbooking Decision Support** | Pick a hotel and stay night. See every booking's predicted cancellation risk and the expected arrivals. Set ADR, contribution margin (40–90%), walk cost (1–5 × ADR) and the **maximum acceptable walk risk (0–20%, default 5%)**. Get the recommended number of additional bookings, the authorized booking limit, cost and walk-risk curves, and comparisons with no overbooking and a fixed +5 buffer. An experimental **30-day-ahead view** starts from the bookings on the books at day −30 and a forecast of new bookings still to come. |
+| **Predictive Models & What-If** | Choose the cancellation or occupancy KPI, see test results against baselines and SHAP feature importance, change inputs, save **Scenario A and Scenario B**, compare them side by side, and read an automatic plain-language summary. |
 
 ![What-if comparison screen](validation/screenshots/T-008/T-008_Baseline_Comparison.png)
 
@@ -32,74 +33,82 @@ Revenue managers usually set overbooking levels with rules of thumb. This projec
 
 | Area | Result |
 |---|---|
-| **Synthetic data** | 60,000 synthetic reservations for a resort and a city hotel, calibrated to 119,390 real bookings from a published hotel-demand dataset. **30 of 30 automated integrity and fidelity checks pass.** For example, the synthetic resort cancellation rate is 28.0% against a real-data target of 27.8%. |
-| **Cancellation model** | Test ROC-AUC **0.877** (95% CI 0.871–0.884), compared with 0.685 for a deposit-type rule of thumb. |
-| **Occupancy forecast** | Adding 30-day booking pace cut forecast error from **7.81 to 4.57 percentage points** (MAE) and raised R² from 0.404 to **0.777** under the same chronological test. |
-| **Overbooking policy replay** | 318 hotel-nights replayed under four policies. The risk-constrained DSS cut proxy cost **40% versus no overbooking** ($631K vs $1.05M) and had **no walk-event nights**. A simple cancellation-rate formula was slightly cheaper ($610K) but walked guests on 8 nights. |
-| **Validation** | 40 documented test claims (18 pass, 21 partial pass, 1 fail), all traceable to evidence files and scripts in this repository. |
+| **Synthetic data** | 60,000 synthetic bookings (resort 156 rooms, city 102 rooms) calibrated to 119,390 real bookings. **30 of 30** integrity and fidelity checks pass; e.g., resort cancellation rate 28.0% vs. a real target of 27.8%. |
+| **Cancellation model** | Gradient boosting, test ROC-AUC **.876** and Brier score **.125** vs. .500 and .230 for the historical-rate baseline (10,274 test bookings). Expected arrivals on the dashboard matched realized occupancy within 1.4 points on average across 10 sampled nights. |
+| **30-day new-booking forecast** | Test MAE **5.2 bookings** vs. 7.0 for the hotel-average baseline (*R*² = .499); under-predicts very busy nights. |
+| **Occupancy forecast (calendar only)** | Test MAE 11.4 points (*R*² = .076) vs. 15.7 for the baseline; 7.6 points (*R*² = .353) after excluding 17 incomplete September 2017 nights. Used as context only. |
+| **Overbooking engine** | Resort, Aug 13, 2016: with a 5% walk-risk limit the engine recommends 25 more bookings (walk risk 4.9%, expected cost $607 vs. $1,857 without overbooking). Tightening to 1% gives 20 bookings and $833. In the high-demand stress test the walk-risk limit, not the walk-cost setting, drove the recommendation; results were stable across five random seeds. |
 
-**Honest limitations.** All results come from a simulated environment. Hotel capacity and walk costs are assumptions, booking pace was reconstructed retrospectively, and pricing recommendations are rule-based, not validated price optimization. The system is a working classroom prototype, not ready for unattended operational use. The full discussion is in [`docs/Final_Validation_Report.docx`](docs/Final_Validation_Report.docx).
+**Limitations.** All data is synthetic and cost settings are illustrative. The booking population for a night is retrospective, cancellations are simulated independently, multi-night stays are not optimized jointly, and the 30-day-ahead view is experimental. User tests show the screens are understandable but were not run with practicing hotel revenue managers. The system is a classroom prototype, not a tool for live bookings. See the final report for the full discussion.
 
-## My contributions (Chao-Ting Chueh)
+## Contributions
 
-- Defined the research question and business problem, and designed the decision process and enterprise requirements
-- Built the Python synthetic data generator and the data cleaning and validation pipeline
-- Designed and implemented the overbooking decision logic (cost-and-risk optimization and Monte Carlo simulation)
-- Designed the dashboard and user interface
-- Wrote the research report, and presented and demonstrated the results
+**Chao-Ting Chueh:** research question and business problem; decision requirements and process design; synthetic data generator and data validation; predictive models; overbooking decision logic and Monte Carlo engines; dashboard design; stress and sensitivity testing; final report.
 
-**Teammate (Bilal Syed):** report and UI validation, the user test with a proxy revenue manager, the resulting UI changes, the validation memo, and the demonstration videos. The original Week 10 repository was created on his GitHub account.
+**Bilal Syed:** user-interface validation; facilitation of user testing; validation memo; demonstration videos; the original Week 10 repository ([BilalSyed22/Hotel-DSS-Week10](https://github.com/BilalSyed22/Hotel-DSS-Week10)).
+
+See [`docs/team/Group_11_Team_Contributions.docx`](docs/team/Group_11_Team_Contributions.docx).
 
 ## Tech stack
 
-**Python** (pandas, NumPy, scikit-learn, SHAP), **SQLite / SQL** (star-schema database), **Streamlit and Plotly** (dashboard), **SciPy** (simulation and policy replay), Gradient Boosting, Monte Carlo simulation, and chronological train/validation/test evaluation.
+Python (pandas, NumPy, scikit-learn, SHAP), SQLite / SQL, Streamlit and Plotly, gradient boosting, Monte Carlo simulation, chronological train/validation/test evaluation.
 
 ## Run it
 
-Requires Python 3.13.
+Live app (teammate's deployment): https://hotel-dss-week10-2g5phramo8hfc7zxtgpnqg.streamlit.app/
+
+Locally (Python 3.13; scikit-learn must match `requirements.txt` for the saved models to load):
 
 ```bash
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The dashboard has three screens: **Hotel Overview**, **Overbooking Decision Support**, and **Predictive Models & What-If**. All data needed to run the app is included.
-
-Optional reproduction steps:
+Optional reproduction:
 
 ```bash
-python code/generate.py                  # regenerate the synthetic database (fixed seed)
-python code/validate.py                  # 30 data-integrity checks -> validation/evidence/data_quality/
-python pipeline/evaluate_models.py       # re-evaluate the cancellation and occupancy models
-python validation/final_evaluation/T020_overbooking_strategy_comparison/overbooking_strategy_compare.py
+python code/generate.py                       # regenerate the synthetic database (fixed seed)
+python code/validate.py                       # 30 data checks
+python pipeline/train_models_wk11.py          # cancellation and occupancy models
+python pipeline/build_nightly_demand_wk11.py  # 30-day-ahead demand data
+python pipeline/train_nightly_demand_wk11.py  # nightly new-booking model
+python pipeline/stress_test_demand_wk11.py    # stress test, sensitivity, seed robustness
 ```
 
-Every script finds its files relative to the repository, so you can run it from any folder.
+Training scripts overwrite the files in `models/`; back them up first if you want to keep the submitted versions.
 
 ## Repository structure
 
 ```
-├── app.py                  Streamlit app (entry point)
-├── overbooking.py          Risk-constrained overbooking optimization
-├── demand_aware.py         Demand-aware Monte Carlo overbooking buffer
-├── wk10_screens.py         Predictive models & what-if screen (SHAP)
-├── models/                 Trained model files + evaluation results
+├── app.py                     Streamlit app (entry point): Hotel Overview + Overbooking Decision Support
+├── wk10_screens.py            Predictive Models & What-If screen (SHAP, Scenario A vs. B)
+├── overbooking.py             Monte Carlo engine for the current bookings on a night
+├── demand_aware.py            Monte Carlo engine for the 30-day-ahead view (Poisson demand)
+├── requirements.txt
+├── models/                    Saved models used by the app + evaluation results
 ├── data/
-│   ├── raw/                Public hotel-demand dataset (H1 resort, H2 city)
-│   ├── final/              Synthetic star-schema database (SQLite + CSV)
-│   ├── derived/            Booking-pace and nightly-demand features
-│   └── oracle/             Ground-truth parameters used by the generator
-├── code/                   Synthetic data generator, schema, and integrity checks
-├── pipeline/               Model training, evaluation, and stress-test scripts
+│   ├── raw/                   Public hotel-demand data (H1 resort, H2 city)
+│   ├── final/                 Synthetic database (hotel_dss.db) and CSV tables
+│   ├── derived/               30-day booking-pace and nightly-demand files
+│   └── oracle/                Ground-truth parameters used by the generator
+├── code/                      Synthetic data generator, schema, data checks
+├── pipeline/                  Model training, evaluation, and stress-test scripts
+├── docs/
+│   ├── final_report/          Final report (PDF + DOCX)
+│   ├── requirements/          Decision requirements, acceptance criteria, end-to-end walkthroughs
+│   ├── validation_memo/       Validation memos and the Week 12–13 validation report
+│   ├── team/                  Group contribution statement
+│   ├── weekly_reports/        Weeks 9–11 reports
+│   └── video_scripts/         Demonstration video scripts
 ├── validation/
-│   ├── tests/              Test scripts (T001–T016)
-│   ├── final_evaluation/   Final formal evaluations (T017–T022)
-│   ├── evidence/           Test outputs, logs, and the user-test record
-│   └── screenshots/        UI evidence
-├── docs/                   Final report, validation memo, requirements, weekly reports
-└── archive/                Earlier versions and course notes, kept for traceability
+│   ├── matrix/                Validation matrices (Week 12–13, full 32-test, pass-only summary)
+│   ├── tests/                 Test scripts (T001–T016)
+│   ├── evidence/              Test outputs, user-testing records, test reruns, dashboard PDF exports
+│   ├── screenshots/           UI evidence
+│   └── final_evaluation/      Supplementary analyses (T017–T022), not part of the dashboard
+└── archive/                   Earlier versions, teammate versions, and submission-package notes
 ```
 
 ## Data source
 
-The real reference data comes from Antonio, N., de Almeida, A., & Nunes, L. (2019). *Hotel booking demand datasets.* Data in Brief, 22, 41–49. https://doi.org/10.1016/j.dib.2018.11.126. The data used by the application is fully synthetic, so it contains no guest information.
+Antonio, N., de Almeida, A., & Nunes, L. (2019). Hotel booking demand datasets. *Data in Brief, 22*, 41–49. https://doi.org/10.1016/j.dib.2018.11.126. The data used by the application is fully synthetic and contains no guest information.

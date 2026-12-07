@@ -1,0 +1,26 @@
+/opt/pyvenv/lib/python3.13/site-packages/sklearn/base.py:463: InconsistentVersionWarning: Trying to unpickle estimator DummyRegressor from version 1.9.1 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+/opt/pyvenv/lib/python3.13/site-packages/sklearn/base.py:463: InconsistentVersionWarning: Trying to unpickle estimator DecisionTreeRegressor from version 1.9.1 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+/opt/pyvenv/lib/python3.13/site-packages/sklearn/base.py:463: InconsistentVersionWarning: Trying to unpickle estimator GradientBoostingRegressor from version 1.9.1 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+{
+  "TEST-19": "Partial pass",
+  "TEST-20": "Pass",
+  "TEST-21": "Fail",
+  "TEST-22": "Partial pass",
+  "TEST-23": "Pass",
+  "TEST-24": "Partial pass",
+  "TEST-25": "Partial pass",
+  "TEST-26": "Not tested",
+  "TEST-27": "Partial pass",
+  "TEST-28": "Partial pass",
+  "TEST-29": "Partial pass",
+  "TEST-30": "Not tested",
+  "TEST-31": "Partial pass",
+  "TEST-32": "Partial pass"
+}
+metrics [{'hotel_id': 1, 'hotel': 'Resort Hotel', 'capacity': 156, 'bookings': 26000, 'cancel_rate': np.float64(27.969), 'mean_booking_adr': np.float64(102.207)}, {'hotel_id': 2, 'hotel': 'City Hotel', 'capacity': 102, 'bookings': 34000, 'cancel_rate': np.float64(42.109), 'mean_booking_adr': np.float64(111.0427)}]
