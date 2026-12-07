@@ -94,6 +94,7 @@ Training scripts overwrite the files in `models/`; back them up first if you wan
 ├── code/                      Synthetic data generator, schema, data checks
 ├── pipeline/                  Model training, evaluation, and stress-test scripts
 ├── docs/
+│   ├── Group_11_Final_Submission.zip   Complete final submission package, as submitted
 │   ├── final_report/          Final report (PDF + DOCX)
 │   ├── requirements/          Decision requirements, acceptance criteria, end-to-end walkthroughs
 │   ├── validation_memo/       Validation memos and the Week 12–13 validation report
